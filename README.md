@@ -2,6 +2,22 @@
 
 An engine for 1v1 Catan, using expectimax search over hidden cards, an NNUE evaluation and an endgame prover.
 
+## Features
+
+- Exact chance handling: dice, card draws and steals are averaged by probability
+- Hidden-card evaluator: plans against every development hand the opponent could hold
+- NNUE evaluation: ~900 inputs
+- Trained by self-play with TD(λ) targets
+
+## Results
+
+Against [Catanatron](https://github.com/bcollazo/catanatron)'s AlphaBeta, 400 games:
+
+| AlphaBeta setting | Zeta win rate | AlphaBeta time/move | Zeta time/move |
+|---|---|---|---|
+| Default | **86%** | 55 ms | 12 ms |
+| Greater depth | **86%** | 1,006 ms | 11 ms |
+
 ## Usage
 
 ```bash
